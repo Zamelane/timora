@@ -1,0 +1,519 @@
+// Timora — дополнительные стили (SCSS)
+
+// ─── Переменные ────────────────────────────────────────────────────────────────
+$indigo: #6366f1;
+$purple: #8b5cf6;
+$pink: #ec4899;
+$bg-dark: #0a0a14;
+$bg-card: rgba(255, 255, 255, 0.04);
+$border-subtle: rgba(255, 255, 255, 0.08);
+
+// Градиенты
+$gradient-brand: linear-gradient(135deg, $indigo, $purple);
+$gradient-hero: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f1a 100%);
+
+// ─── Анимации ──────────────────────────────────────────────────────────────────
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -30px) scale(1.05);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+// ─── Фоновые орбы (декоративные элементы) ──────────────────────────────────────
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: orbFloat 12s ease-in-out infinite;
+
+  &--indigo {
+    background: radial-gradient(circle, rgba($indigo, 0.3) 0%, transparent 70%);
+  }
+
+  &--purple {
+    background: radial-gradient(circle, rgba($purple, 0.25) 0%, transparent 70%);
+    animation-delay: -4s;
+  }
+
+  &--pink {
+    background: radial-gradient(circle, rgba($pink, 0.2) 0%, transparent 70%);
+    animation-delay: -8s;
+  }
+}
+
+// ─── Landing Hero ──────────────────────────────────────────────────────────────
+.hero {
+  background: $gradient-hero;
+  position: relative;
+  overflow: hidden;
+
+  &__title {
+    background: linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, 0.7) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  &__accent {
+    background: linear-gradient(90deg, $indigo, $purple, $pink);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
+  }
+}
+
+// ─── Feature Cards ─────────────────────────────────────────────────────────────
+.feature-card {
+  background: $bg-card;
+  border: 1px solid $border-subtle;
+  border-radius: 16px;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  backdrop-filter: blur(10px);
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba($indigo, 0.4);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  &__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba($indigo, 0.3), rgba($purple, 0.3));
+    border: 1px solid rgba($indigo, 0.3);
+  }
+}
+
+// ─── Google Sign-in Button ──────────────────────────────────────────────────────
+.google-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #1f1f1f;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+
+  &:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+}
+
+// ─── Assessment Editor ─────────────────────────────────────────────────────────
+.assessment-editor {
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+.assessment-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+
+  &:focus-within {
+    border-color: rgba($indigo, 0.4);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  &--sub {
+    margin-left: 32px;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  &--dragging {
+    opacity: 0.5;
+    border-color: rgba($indigo, 0.5);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  &__drag-handle {
+    cursor: grab;
+    color: rgba(255, 255, 255, 0.2);
+    padding: 8px 4px;
+    border-radius: 6px;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  &__number {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.3);
+    min-width: 24px;
+    text-align: center;
+  }
+
+  &__fields {
+    display: flex;
+    flex: 1;
+    gap: 8px;
+    padding: 10px 0;
+
+    @media (max-width: 640px) {
+      flex-direction: column;
+    }
+  }
+
+  &__title-desc {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 4px;
+  }
+
+  &__title-input {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 2px 0;
+    width: 100%;
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.2);
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &__desc-input {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+    padding: 2px 0;
+    width: 100%;
+    resize: none;
+    min-height: auto;
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.15);
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &__value-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  &__value-input {
+    width: 72px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 10px;
+    text-align: right;
+    transition: border-color 0.15s ease;
+    -moz-appearance: textfield;
+
+    &:focus {
+      border-color: rgba($indigo, 0.5);
+      background: rgba(255, 255, 255, 0.1);
+      outline: none;
+    }
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
+
+  &__unit-select {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    padding: 6px 8px;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+
+    option {
+      background: #1a1a2e;
+    }
+
+    &:focus {
+      border-color: rgba($indigo, 0.5);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  &:hover &__actions,
+  &:focus-within &__actions {
+    opacity: 1;
+  }
+}
+
+// ─── Project Card ───────────────────────────────────────────────────────────────
+.project-card {
+  background: $bg-card;
+  border: 1px solid $border-subtle;
+  border-radius: 16px;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+  overflow: hidden;
+  animation: bounceIn 0.3s ease both;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  &__color-bar {
+    height: 4px;
+    width: 100%;
+  }
+}
+
+// ─── Save to Cloud Button ───────────────────────────────────────────────────────
+.cloud-save-bar {
+  background: linear-gradient(90deg, rgba(#16a34a, 0.15), rgba(#16a34a, 0.1));
+  border-bottom: 1px solid rgba(#22c55e, 0.2);
+  animation: slideInLeft 0.3s ease;
+
+  .cloud-save-btn {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: white;
+    border-radius: 8px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+    border: none;
+
+    &:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 16px rgba(#16a34a, 0.4);
+    }
+  }
+}
+
+// ─── Mobile Bottom Nav ──────────────────────────────────────────────────────────
+.bottom-nav {
+  background: rgba(15, 15, 26, 0.95);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding-bottom: env(safe-area-inset-bottom);
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    padding: 10px 8px;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 11px;
+    font-weight: 500;
+    transition:
+      color 0.2s ease,
+      background 0.2s ease;
+    border-radius: 12px;
+
+    &:hover,
+    &--active {
+      color: $indigo;
+
+      .bottom-nav__icon {
+        background: rgba($indigo, 0.15);
+        transform: scale(1.1);
+      }
+    }
+  }
+
+  &__icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease;
+  }
+}
+
+// ─── Header ─────────────────────────────────────────────────────────────────────
+.app-header {
+  background: rgba(10, 10, 20, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+// ─── Modal ──────────────────────────────────────────────────────────────────────
+.modal-overlay {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.15s ease;
+}
+
+.modal-content {
+  background: #13131f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  animation: bounceIn 0.25s ease;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// ─── Folder Tree ────────────────────────────────────────────────────────────────
+.folder-tree {
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+    transition:
+      background 0.15s ease,
+      color 0.15s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: white;
+    }
+
+    &--active {
+      background: rgba($indigo, 0.15);
+      color: #a5b4fc;
+    }
+  }
+}
+
+// ─── Stats / Summary ───────────────────────────────────────────────────────────
+.summary-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba($indigo, 0.15);
+  border: 1px solid rgba($indigo, 0.3);
+  color: #a5b4fc;
+}
